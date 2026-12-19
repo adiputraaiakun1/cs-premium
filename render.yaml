@@ -1,0 +1,31 @@
+services:
+  - type: web
+    name: bot-cs-kasir-zonanyaman
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: python bot.py
+    healthCheckPath: /health
+    envVars:
+      - key: PYTHON_VERSION
+        value: "3.12.11"
+      - key: BOT_TOKEN
+        sync: false
+      - key: ADMIN_ID
+        value: "8658916296"
+      - key: ADMIN_USERNAME
+        value: "zonanyamanvip"
+      - key: ADMIN_UTAMA_ID
+        value: "8518268069"
+      - key: ADMIN_UTAMA_USERNAME
+        value: "diputraja"
+      - key: USE_WEBHOOK
+        value: "0"
+      - key: WEBHOOK_URL
+        sync: false
+      - key: WEBHOOK_SECRET
+        sync: false
+      - key: REMOTE_API_URL
+        sync: false
+      - key: REMOTE_API_KEY
+        sync: false
